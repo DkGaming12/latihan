@@ -1,0 +1,223 @@
+/* === VARIABEL & RESET === */
+:root {
+    --primary: #532a10;
+    --accent: #de9e4c;
+    --bg-light: #fefefe;
+    --text: #333;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h2 { color: var(--primary); }
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* === NAVIGASI === */
+nav {
+    background-color: var(--primary);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #eee;
+}
+
+.nav-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative; /* PENTING */
+}
+
+.logo img { height: 50px; width: auto; }
+
+.nav-menu {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    padding: 5px;
+    transition: 0.3s;
+}
+
+.nav-menu li a:hover,
+.nav-menu li a.active {
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+}
+
+/* TOMBOL HAMBURGER */
+.hamburger {
+    display: none; /* Sembunyi di Desktop */
+    cursor: pointer;
+    z-index: 1001; /* Pastikan di atas menu */
+    padding: 5px; /* Area klik lebih luas */
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: white;
+    transition: all 0.3s ease;
+    pointer-events: none; /* KUNCI PERBAIKAN: Agar klik tembus ke tombol */
+}
+
+/* === HERO & KONTEN === */
+.hero {
+    background: #e9e1cf;
+    padding: 60px 0;
+    text-align: center;
+}
+
+.hero h1 { font-size: 2.5em; }
+
+.keunggulan, .testimoni {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.img-responsive {
+    width: 30%;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.fitur-list {
+    list-style: none;
+    padding: 0;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.fitur-list li {
+    margin-bottom: 10px;
+    background: #e8ebee;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.card {
+    background-color: #fff;
+    padding: 20px;
+    border-left: 5px solid var(--accent);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    border-radius: 6px;
+    margin-top: 20px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid #ddd;
+    margin: -10px auto 10px auto; 
+    border-radius: 10px 10px 0 0;
+    box-shadow: none;
+}
+
+/* === FORM & TABEL === */
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { border: 1px solid #ccc; padding: 12px; text-align: left; }
+th { background-color: #eee; }
+
+form {
+    max-width: 600px;
+    margin: 20px auto;
+    background-color: #f4f4f4;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+form label { display: block; margin-bottom: 6px; font-weight: bold; color: #333; }
+form input, form textarea, form select { width: 100%; padding: 10px; border: 1px solid #bbb; border-radius: 5px; margin-bottom: 15px; box-sizing: border-box; }
+form button { background-color: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; width: 100%; }
+
+/* === GALERI === */
+.galeri {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding: 20px;
+}
+
+.galeri .card {
+    flex: 1 1 280px;
+    max-width: 300px;
+    margin: 0;
+}
+
+.error { color: red; font-size: 0.8rem; display: block; margin-top: -10px; margin-bottom: 10px; }
+
+footer {
+    background-color: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* === MEDIA QUERIES (HP) === */
+@media (max-width: 768px) {
+    /* Munculkan tombol */
+    .hamburger { display: block; }
+
+    /* Menu Slide */
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        gap: 0;
+        flex-direction: column;
+        background-color: var(--primary);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        padding-bottom: 20px;
+        box-shadow: 0 5px 5px rgba(0,0,0,0.2);
+    }
+
+    .nav-menu.active { left: 0; } /* Class ini ditambah via JS */
+
+    .nav-menu li { margin: 15px 0; }
+
+    /* Animasi X */
+    .hamburger.active .bar:nth-child(2) { opacity: 0; }
+    .hamburger.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    .hero { padding: 40px 0; }
+    .hero h2 { font-size: 1.5em; }
+    .img-responsive { width: 80%; }
+    .nav-container { padding: 10px 15px; }
+}
